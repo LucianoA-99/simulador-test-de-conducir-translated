@@ -1,0 +1,15 @@
+{
+  "files": {
+    "main.css": "/simulador-test-de-conducir-translated/static/css/main.aae0d83e.css",
+    "main.js": "/simulador-test-de-conducir-translated/static/js/main.897c1019.js",
+    "static/js/787.9bc2c823.chunk.js": "/simulador-test-de-conducir-translated/static/js/787.9bc2c823.chunk.js",
+    "index.html": "/simulador-test-de-conducir-translated/index.html",
+    "main.aae0d83e.css.map": "/simulador-test-de-conducir-translated/static/css/main.aae0d83e.css.map",
+    "main.897c1019.js.map": "/simulador-test-de-conducir-translated/static/js/main.897c1019.js.map",
+    "787.9bc2c823.chunk.js.map": "/simulador-test-de-conducir-translated/static/js/787.9bc2c823.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.aae0d83e.css",
+    "static/js/main.897c1019.js"
+  ]
+}
