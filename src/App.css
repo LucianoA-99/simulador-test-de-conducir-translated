@@ -205,3 +205,10 @@ input {
     font-size: 0.6em;
     color:#999;
 }
+
+.translation-text {
+    font-size: 0.75em;
+    color: #888;
+    margin-top: 0.25em;
+    font-weight: normal;
+}

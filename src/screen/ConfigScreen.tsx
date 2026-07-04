@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { Switch } from "../component/Switch";
+import { useTranslation } from "../i18n/TranslationContext";
 import { Quiz } from "../quiz/Quiz";
 
 
@@ -62,6 +63,7 @@ export const ConfigScreen: React.FC<{ quiz: Quiz, start: (auto: boolean, barajar
     const [use, setUse] = useState<boolean[]>(savedUseState() || new Array(quiz.sourceLinks.length).fill(true));
     const [auto, setAuto] = useState<boolean>(savedBoolean("autoadvance"))//(savedAutoAdvance());
     const [barajaOpciones, setBarajaOpciones] = useState<boolean>(savedBoolean("baraja-opciones"));
+    const { showTranslations, setShowTranslations } = useTranslation();
 
 
     useLayoutEffect(() => {
@@ -97,6 +99,10 @@ export const ConfigScreen: React.FC<{ quiz: Quiz, start: (auto: boolean, barajar
         setBarajaOpciones(val)
     }
 
+    const onSetShowTranslations: (val: boolean) => void = val => {
+        setShowTranslations(val);
+    }
+
     const iniciar = () => {
 
         const limit = parseInt(total.current!.value) || DEFAULT_TOTAL;
@@ -129,6 +135,9 @@ export const ConfigScreen: React.FC<{ quiz: Quiz, start: (auto: boolean, barajar
         <h4> <Switch on={auto} setTo={nvalue => onSetAuto(nvalue)} /> Avanzar automaticamente si respondí bien (ahorra tiempo)</h4>
         <h4> <Switch on={barajaOpciones} setTo={nvalue => setBarajaOptions(nvalue)} /> Barajar opciones de la pregunta también.
             <br /><sub>↳ Para evitar memorizar el orden de la respuesta correcta.</sub>
+        </h4>
+        <h4> <Switch on={showTranslations} setTo={nvalue => onSetShowTranslations(nvalue)} /> Mostrar traducciones al ruso debajo del texto en español.
+            <br /><sub>↳ El español sigue siendo el texto principal.</sub>
         </h4>
 
         <div className='next-question'>

@@ -18,6 +18,6 @@ export class Source8Provider implements IQuestionProvider
     }
 
     getQuestion(index: number):Question {  
-        return data[index]
+        return data[index];
     };
 }

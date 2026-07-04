@@ -1,4 +1,4 @@
-import { IQuestionProvider, Question, SourceLink } from "./QuestionProvider";
+import { IQuestionProvider, Question, SourceLink, toLocalizedText } from "./QuestionProvider";
 
 import {quizJSON as data} from "../data/source2";
 
@@ -19,10 +19,10 @@ export class Source2Provider implements IQuestionProvider
         const q = data.questions[index];
 
         return {
-            text : q.q ,
+            text : toLocalizedText(q.q),
             image: q.i!==""? q.i.match(/src=\"([^\"]+)\"/)![1] : undefined,
             correctIndex: q.a.findIndex(question=>question.correct),
-            options: q.a.map(o=>o.option)
+            options: q.a.map(o=>toLocalizedText(o.option))
         }
     };
 }

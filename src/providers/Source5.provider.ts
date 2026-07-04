@@ -1,4 +1,4 @@
-import { IQuestionProvider, Question, SourceLink } from "./QuestionProvider";
+import { IQuestionProvider, Question, SourceLink, toLocalizedText } from "./QuestionProvider";
 
 import data from "../data/source5";
 
@@ -26,10 +26,10 @@ export class Source5Provider implements IQuestionProvider
         const q = data.questions[index];
 
         return {
-            text : q.Name ,
+            text : toLocalizedText(q.Name),
             image: q.Image? `http://www.driverschool.com.ar/iesvi/evaluaciones/imagenes/${q.Image}`:undefined,
             correctIndex: q.Options.findIndex(option=>option.IsAnswer),
-            options: q.Options.map(o=>o.Name)
+            options: q.Options.map(o=>toLocalizedText(o.Name))
         }
     };
 }

@@ -1,4 +1,4 @@
-import { IQuestionProvider, Question, SourceLink } from "./QuestionProvider";
+import { IQuestionProvider, Question, SourceLink, toLocalizedText } from "./QuestionProvider";
 
 import {Source3 as data} from "../data/source3";
 
@@ -19,10 +19,10 @@ export class Source3Provider implements IQuestionProvider
         const q = data.questions[index];
 
         return {
-            text : q.q ,
+            text : toLocalizedText(q.q),
             image: undefined,
             correctIndex: q.a.findIndex(question=>question.correct),
-            options: q.a.map(o=>o.option)
+            options: q.a.map(o=>toLocalizedText(o.option))
         }
     };
 }

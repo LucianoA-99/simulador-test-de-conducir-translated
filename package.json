@@ -2,7 +2,7 @@
   "name": "simulador-test-de-conducir",
   "version": "0.1.0",
   "private": true,
-  "homepage": "https://bandinopla.github.io/simulador-test-de-conducir",
+  "homepage": "https://lucianoa-99.github.io/simulador-test-de-conducir-translated",
   "dependencies": {
     "@testing-library/jest-dom": "^5.16.5",
     "@testing-library/react": "^13.4.0",
@@ -23,7 +23,9 @@
     "build": "react-scripts build",
     "test": "react-scripts test",
     "eject": "react-scripts eject",
-    "descargar-imagenes": "npx tsx download-all-images.ts"
+    "descargar-imagenes": "npx tsx download-all-images.ts",
+    "predeploy": "npm run build",
+    "deploy": "gh-pages -d build"
   },
   "eslintConfig": {
     "extends": [
@@ -45,6 +47,7 @@
   },
   "devDependencies": {
     "autoprefixer": "^10.4.13",
+    "gh-pages": "^6.3.0",
     "postcss": "^8.4.19",
     "tailwindcss": "^3.2.4"
   }

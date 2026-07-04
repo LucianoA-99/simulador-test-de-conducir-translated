@@ -4,7 +4,8 @@ import './App.css';
 import DisqusComments from './component/comments';
 import Header from './component/Header';
 import { Image } from './component/Image';
-import { NumeredQuestion } from './providers/QuestionProvider';
+import { LocalizedTextDisplay } from './component/LocalizedTextDisplay';
+import { LocalizedText, NumeredQuestion } from './providers/QuestionProvider';
 import { Quiz } from './quiz/Quiz';
 import { ConfigScreen } from './screen/ConfigScreen';
 import { ResultsScreen } from './screen/ResultsScreen'; 
@@ -13,7 +14,7 @@ import { ResultsScreen } from './screen/ResultsScreen';
 
 const quiz = new Quiz();
 type OptionResorted = {
-    text: string,
+    text: LocalizedText,
     originalIndex: number
 }
 
@@ -112,12 +113,12 @@ function App() {
 
                         {question.image && <Image src={question.image} />}
 
-                        <strong>{question.text}</strong>
+                        <LocalizedTextDisplay text={question.text} as="strong" />
                         <br /><span className="question-source">Fuente <strong>#{question.source.index! + 1}</strong>: <a href={question.source.link} target="_blank">{question.source.name}</a> </span>
                     </div>
                 }
 
-                {questionOptions?.map((option, i) => <div key={i} className={`option ${answer > -1 ? question!.correctIndex == option.originalIndex ? "isCorrect" : answer == option.originalIndex ? "isIncorrect" : "" : ""}`} onClick={() => setMyAnswer(option.originalIndex)}>{option.text}</div>)
+                {questionOptions?.map((option, i) => <div key={i} className={`option ${answer > -1 ? question!.correctIndex == option.originalIndex ? "isCorrect" : answer == option.originalIndex ? "isIncorrect" : "" : ""}`} onClick={() => setMyAnswer(option.originalIndex)}><LocalizedTextDisplay text={option.text} /></div>)
 
                 }
 
